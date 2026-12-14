@@ -1,0 +1,15 @@
+{
+  "name": "painel-atendimentos",
+  "version": "1.0.0",
+  "description": "Painel full-stack de atendimentos e tarefas em JavaScript (Node.js + front-end sem framework)",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

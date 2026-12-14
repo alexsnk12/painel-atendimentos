@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Atendimentos</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section id="tela-login" class="cartao login" hidden>
+      <h1>Painel de Atendimentos</h1>
+      <p class="subtitulo">Organize atendimentos e tarefas do dia a dia.</p>
+      <form id="form-login">
+        <label>
+          Usuário
+          <input id="login-usuario" type="text" autocomplete="username" required />
+        </label>
+        <label>
+          Senha
+          <input id="login-senha" type="password" autocomplete="current-password" required />
+        </label>
+        <p id="erro-login" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao primario">Entrar</button>
+      </form>
+      <p class="dica">Demonstração: usuário <strong>admin</strong>, senha <strong>demo123</strong></p>
+    </section>
+
+    <section id="tela-painel" hidden>
+      <header class="cabecalho">
+        <div>
+          <h1>Painel de Atendimentos</h1>
+          <p class="subtitulo">Acompanhe o que está aberto, em andamento e concluído.</p>
+        </div>
+        <button id="botao-sair" class="botao">Sair</button>
+      </header>
+
+      <div class="resumo" aria-label="Resumo por status">
+        <div class="cartao resumo-item"><span id="total-aberto">0</span><small>Abertos</small></div>
+        <div class="cartao resumo-item"><span id="total-andamento">0</span><small>Em andamento</small></div>
+        <div class="cartao resumo-item"><span id="total-concluido">0</span><small>Concluídos</small></div>
+      </div>
+
+      <form id="form-atendimento" class="cartao formulario">
+        <h2 id="titulo-formulario">Novo atendimento</h2>
+        <input id="campo-id" type="hidden" />
+        <label>
+          Título *
+          <input id="campo-titulo" type="text" maxlength="120" required placeholder="Ex.: Retornar contato sobre orçamento" />
+        </label>
+        <label>
+          Cliente *
+          <input id="campo-cliente" type="text" maxlength="80" required placeholder="Nome do cliente" />
+        </label>
+        <label class="largura-total">
+          Descrição
+          <textarea id="campo-descricao" maxlength="500" rows="2" placeholder="Detalhes do atendimento"></textarea>
+        </label>
+        <label>
+          Status
+          <select id="campo-status">
+            <option value="aberto">Aberto</option>
+            <option value="em_andamento">Em andamento</option>
+            <option value="concluido">Concluído</option>
+          </select>
+        </label>
+        <label>
+          Prioridade
+          <select id="campo-prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media" selected>Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <p id="erro-formulario" class="erro largura-total" role="alert" hidden></p>
+        <div class="acoes largura-total">
+          <button type="submit" class="botao primario" id="botao-salvar">Adicionar</button>
+          <button type="button" class="botao" id="botao-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="cartao filtros">
+        <label>
+          Buscar
+          <input id="filtro-busca" type="search" placeholder="Título, cliente ou descrição" />
+        </label>
+        <label>
+          Status
+          <select id="filtro-status">
+            <option value="">Todos</option>
+            <option value="aberto">Aberto</option>
+            <option value="em_andamento">Em andamento</option>
+            <option value="concluido">Concluído</option>
+          </select>
+        </label>
+        <label>
+          Prioridade
+          <select id="filtro-prioridade">
+            <option value="">Todas</option>
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="estado-carregando" class="estado" hidden>Carregando atendimentos…</p>
+      <p id="estado-erro" class="estado erro" role="alert" hidden></p>
+      <p id="estado-vazio" class="estado" hidden>Nenhum atendimento encontrado com esses filtros.</p>
+      <ul id="lista" class="lista"></ul>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
